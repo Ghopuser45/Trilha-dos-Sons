@@ -54,7 +54,7 @@ No nível de autoditado, as três opções de cada palavra **soam igual** e dife
 Abra o link do projeto no Scratch (acima) e clique na **bandeira verde**.
 
 ### Opção 2: no seu computador
-1. Baixe o arquivo [`projeto/Trilha_dos_Sons.sb3`](projeto/Trilha dos Sons.sb3).
+1. Baixe o arquivo [`projeto/Trilha_dos_Sons.sb3`](projeto/Trilha%20dos%20Sons.sb3).
 2. Abra o [editor do Scratch](https://scratch.mit.edu/projects/editor/) ou o Scratch Desktop.
 3. Use **File → Load from your computer** e escolha o arquivo.
 4. Clique na **bandeira verde** e escolha o nível.
