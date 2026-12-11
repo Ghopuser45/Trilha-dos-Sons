@@ -4,7 +4,7 @@ Recurso Educacional Digital (RED) para trabalhar a **consciência fonológica** 
 
 Projeto desenvolvido na disciplina **UCE II – Ferramentas Computacionais** do 4º período do curso de Sistemas de Informação em conjunto com a turma de Pedagogia, ambos curso do IFNMG - Campus Salinas.
 
-> **Jogar online:** (https://scratch.mit.edu/projects/1450150381)
+> **Jogar online:** https://scratch.mit.edu/projects/1450150381
 
 ---
 
