@@ -73,10 +73,10 @@ Use fones ou caixas de som: o jogo depende do áudio.
 trilha-dos-sons/
 ├── README.md
 ├── projeto/
-│   └── Trilha_dos_Sons.sb3      # projeto final do Scratch (código-fonte em blocos)
+│   └── Trilha dos Sons.sb3      # projeto final do Scratch (código-fonte em blocos)
 ├── audios/                      # 86 áudios usados no jogo (MP3)
 ├── prototipo-web/
-│   └── trilha-dos-sons.html     # protótipo inicial em HTML (primeira etapa do projeto)
+│   └── Trilha dos Sons.html     # protótipo inicial em HTML (primeira etapa do projeto)
 └── docs/                        # documento de orientações de acesso e utilização
 ```
 
