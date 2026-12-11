@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trilha dos Sons</title>
+<style>
+:root{--bg:#EEF6E8;--surface:#FFFFFF;--ink:#23362B;--muted:#5C6F62;--path:#C9A66B;--ok:#2E8B57;--bad:#C8553D;--accent:#2F6FB5;--star:#F2B134;--line:#D5E3CC;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17231C;--surface:#213128;--ink:#EAF3E6;--muted:#A5B8AA;--path:#8F7444;--ok:#5CC08A;--bad:#E88A74;--accent:#7FB2EA;--line:#33473B;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Baloo 2","Trebuchet MS","Comic Sans MS",system-ui,sans-serif;line-height:1.4;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:2rem;margin:4px 0 2px;letter-spacing:.01em}
+.sub{color:var(--muted);margin:0 0 14px}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lv{padding:8px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:600}
+.lv[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.trail{display:flex;align-items:center;margin:8px 0 18px}
+.stop{width:38px;height:38px;border-radius:50%;border:3px solid var(--path);background:var(--surface);display:grid;place-items:center;font-weight:700;flex:none}
+.stop.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.stop.now{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 30%,transparent)}
+.seg{height:6px;flex:1;background:var(--path);border-radius:3px;opacity:.6}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:20px;text-align:center}
+.q{margin:0 0 6px;font-size:1.2rem;color:var(--muted)}
+.emoji{font-size:4.5rem;line-height:1.1}
+.listen{margin:8px 0 16px;padding:10px 20px;border-radius:14px;border:2px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;font-size:1.05rem}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{padding:16px 6px;border-radius:16px;border:3px solid var(--line);background:var(--bg);font-size:1.7rem;font-weight:800}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{min-height:2.4em;margin:14px 0 4px;font-size:1.2rem;font-weight:700}
+.next,.again{padding:10px 24px;border-radius:14px;border:0;background:var(--ok);color:#fff;font-weight:700;font-size:1.05rem}
+.stars{font-size:2.4rem;letter-spacing:.1em}
+.miss{text-align:left;margin:12px auto 0;max-width:360px;color:var(--muted)}
+.miss b{color:var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.opt{transition:transform .12s}.opt:active{transform:scale(.96)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Trilha dos Sons</h1>
+<p class="sub">Escolha o nível, ouça o som e siga pela trilha.</p>
+<div class="levels" id="levels" role="group" aria-label="Nível"></div>
+<div class="trail" id="trail" aria-hidden="true"></div>
+<section class="card" id="game">
+  <p class="q" id="q"></p>
+  <div class="emoji" id="emoji" aria-hidden="true"></div>
+  <button class="listen" id="listen">🔊 Ouvir</button>
+  <div class="opts" id="opts"></div>
+  <div class="fb" id="fb" role="status" aria-live="polite"></div>
+  <button class="next" id="next" hidden>Próxima parada</button>
+</section>
+<section class="card" id="end" hidden>
+  <div class="stars" id="stars"></div>
+  <h2 id="score"></h2>
+  <div class="miss" id="miss"></div>
+  <p><button class="again" id="again">Jogar de novo</button></p>
+</section>
+</main>
+<script>
+var LV=[
+{n:"Educação Infantil",q:"Com qual letra começa?",it:[
+["bola","⚽",["B","D","P"],"B"],["sapo","🐸",["S","F","T"],"S"],["mala","🧳",["N","M","L"],"M"],["gato","🐱",["G","C","P"],"G"],["pato","🦆",["B","P","T"],"P"]]},
+{n:"1º ano",q:"Com qual sílaba começa?",it:[
+["faca","🔪",["FA","VA","PA"],"FA"],["lua","🌙",["RU","LU","NU"],"LU"],["dedo","🖐️",["TE","BE","DE"],"DE"],["bolo","🎂",["PO","BO","DO"],"BO"],["pipa","🪁",["BI","PI","TI"],"PI"]]},
+{n:"2º e 3º anos",q:"Como se escreve? (autoditado)",it:[
+["casa","🏠",["CASA","CAZA","KASA"],"CASA"],["chave","🔑",["XAVE","CHAVE","CHAVI"],"CHAVE"],["gelo","🧊",["JELO","GELO","GELU"],"GELO"],["caixa","📦",["CAIXA","CAICHA","CAIXAH"],"CAIXA"],["rosa","🌹",["ROZA","ROSA","ROÇA"],"ROSA"]]}
+];
+var lv=0,i=0,score=0,miss=[],locked=false;
+var $=function(id){return document.getElementById(id)};
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function drawLevels(){var h=$("levels");h.innerHTML="";LV.forEach(function(l,k){var b=document.createElement("button");b.className="lv";b.textContent=l.n;b.setAttribute("aria-pressed",k===lv);b.onclick=function(){lv=k;start()};h.appendChild(b)})}
+function drawTrail(){var n=LV[lv].it.length,h="";for(var k=0;k<n;k++){h+='<div class="stop'+(k<i?" done":k===i?" now":"")+'">'+(k<i?"✓":k+1)+"</div>"+(k<n-1?'<div class="seg"></div>':"")}$("trail").innerHTML=h}
+function start(){i=0;score=0;miss=[];$("end").hidden=true;$("game").hidden=false;drawLevels();show()}
+function show(){var l=LV[lv],it=l.it[i];locked=false;drawTrail();$("q").textContent=l.q;$("emoji").textContent=it[1];$("fb").textContent="";$("fb").style.color="";$("next").hidden=true;
+var o=$("opts");o.innerHTML="";shuffle(it[2]).forEach(function(t){var b=document.createElement("button");b.className="opt";b.textContent=t;b.onclick=function(){pick(b,t)};o.appendChild(b)});
+setTimeout(function(){say(it[0])},250)}
+function pick(b,t){if(locked)return;var it=LV[lv].it[i];
+if(t===it[3]){locked=true;b.classList.add("right");if(miss.indexOf(it[0])<0)score++;$("fb").textContent="Muito bem! ⭐";$("fb").style.color="var(--ok)";say("Muito bem! "+it[0]);$("next").hidden=false}
+else{b.classList.add("wrong");b.disabled=true;if(miss.indexOf(it[0])<0)miss.push(it[0]);$("fb").textContent="Quase! Ouça de novo e tente outra.";$("fb").style.color="var(--bad)";say(it[0])}}
+function finish(){var n=LV[lv].it.length;i=n;drawTrail();$("game").hidden=true;$("end").hidden=false;
+var s=score>=5?3:score>=3?2:1;$("stars").textContent="⭐".repeat(s)+"☆".repeat(3-s);
+$("score").textContent="Você acertou "+score+" de "+n+" paradas de primeira.";
+$("miss").innerHTML=miss.length?"<b>Para o professor:</b> palavras com erro nesta rodada: "+miss.join(", ")+".":"<b>Para o professor:</b> nenhum erro nesta rodada.";say("Chegou ao fim da trilha! Parabéns!")}
+$("listen").onclick=function(){say(LV[lv].it[i][0])};
+$("next").onclick=function(){i++;if(i>=LV[lv].it.length)finish();else show()};
+$("again").onclick=start;
+start();
+</script>
+</body>
+</html>
