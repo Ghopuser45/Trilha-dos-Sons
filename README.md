@@ -4,7 +4,7 @@ Recurso Educacional Digital (RED) para trabalhar a **consciência fonológica** 
 
 Projeto desenvolvido na disciplina **UCE II – Ferramentas Computacionais** do 4º período do curso de Sistemas de Informação em conjunto com a turma de Pedagogia, ambos curso do IFNMG - Campus Salinas.
 
-> **Jogar online:** [(https://scratch.mit.edu/projects/1450150381)]
+> **Jogar online:** (https://scratch.mit.edu/projects/1450150381)
 
 ---
 
@@ -121,7 +121,7 @@ No nível de autoditado, como sugestão use apenas opções que **soem igual** �
 ## Tecnologias e materiais
 
 - **Scratch 3** (programação em blocos), com a extensão de caneta usada no quadro de erradas.
-- Áudios: [Gravados e gerados pelos sites TTS MAKER (https://ttsmaker.com/br) e SpeechGen.io (https://speechgen.io/pt/)].
+- Áudios: Gravados e gerados pelos sites TTS MAKER (https://ttsmaker.com/br) e SpeechGen.io (https://speechgen.io/pt/).
 - Imagens das palavras: emojis do projeto **Noto Emoji**, da Google, distribuídos sob licença livre (confirme os termos em [github.com/googlefonts/noto-emoji](https://github.com/googlefonts/noto-emoji)). A imagem da mesa foi desenhada para o projeto.
 - O projeto foi desenvolvido com **apoio do Claude (Anthropic)**, usado para gerar e ajustar o projeto no Scratch.
 
@@ -134,10 +134,10 @@ No nível de autoditado, como sugestão use apenas opções que **soem igual** �
 
 ## Autores
 
-- [Gustavo Henrique Oliveira Pestana]
-- [Gabriel Pereira Soares]
-- [Isly do Nascimento Neres]
-- [Kauan Pereira Rocha]
+- Gustavo Henrique Oliveira Pestana
+- Gabriel Pereira Soares
+- Isly do Nascimento Neres
+- Kauan Pereira Rocha
 
 Disciplina: UCE II – Ferramentas Computacionais · [IFNMG - Campus Salinas] · [2026/2º Semestre]
 
