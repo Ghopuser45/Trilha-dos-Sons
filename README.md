@@ -80,7 +80,7 @@ trilha-dos-sons/
 └── docs/                        # documento de orientações de acesso e utilização
 ```
 
-O arquivo `.sb3` já contém todos os áudios e imagens. As pastas `audios/` e `imagens/` servem como **backup e para reaproveitamento**.
+O arquivo `.sb3` já contém todos os áudios e imagens. A pasta `audios/` serve como **backup e para reaproveitamento**. Já a pasta das imagens não foi incluída pelo fato de ter sido utilizado os emojis do projeto **Noto Emoji**, da Google, distribuídos sob licença livre.
 
 ### Nomes dos áudios
 
