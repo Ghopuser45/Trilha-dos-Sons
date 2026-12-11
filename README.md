@@ -139,7 +139,7 @@ No nível de autoditado, como sugestão use apenas opções que **soem igual** �
 - Isly do Nascimento Neres
 - Kauan Pereira Rocha
 
-Disciplina: UCE II – Ferramentas Computacionais · [IFNMG - Campus Salinas] · [2026/2º Semestre]
+Disciplina: UCE II – Ferramentas Computacionais · IFNMG - Campus Salinas · 2026/2º Semestre
 
 ## Licença
 
